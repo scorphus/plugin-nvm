@@ -12,6 +12,7 @@ jobs:
       NVM_INSTALLER: "https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.2/install.sh"
 
     strategy:
+      fail-fast: false
       matrix:
         fish: [homebrew, source]
         nvm: [homebrew, official]
