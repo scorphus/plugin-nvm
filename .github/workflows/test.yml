@@ -12,6 +12,7 @@ jobs:
       NVM_INSTALLER: "https://raw.githubusercontent.com/nvm-sh/nvm/v0.35.2/install.sh"
 
     strategy:
+      fail-fast: false
       matrix:
         fish: [homebrew, source]
         nvm: [homebrew, official]
@@ -40,7 +41,7 @@ jobs:
           sudo apt-get install -y gettext libncurses5-dev libncursesw5-dev
 
       - name: Cache compiled Fish
-        uses: actions/cache@v1
+        uses: actions/cache@v6
         if: matrix.fish == 'source'
         with:
           path: ~/fish-${{ env.FISH_RELEASE }}
